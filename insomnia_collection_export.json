@@ -1,0 +1,113 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": 1730740199000,
+  "resources": [
+    {
+      "_id": "wrk_defesa_consumidor",
+      "_type": "workspace",
+      "name": "Defesa do Consumidor API - ESG",
+      "description": "Projeto de Faculdade - Defesa do Consumidor (Social)",
+      "parentId": null,
+      "modified": 1730740199000,
+      "created": 1730740199000,
+      "scope": "collection",
+      "objects": []
+    },
+    {
+      "_id": "fld_reclamacoes",
+      "_type": "request_group",
+      "parentId": "wrk_defesa_consumidor",
+      "name": "Reclamações - Endpoints Obrigatórios",
+      "description": "Endpoints para gestão de Reclamações de Consumidor (Mínimo 4)",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1700000000000,
+      "modified": 1730740199000,
+      "created": 1730740199000
+    },
+    {
+      "_id": "req_post_reclamacao",
+      "_type": "request",
+      "parentId": "fld_reclamacoes",
+      "url": "http://localhost:8080/api/reclamacoes",
+      "name": "1. POST | Registrar Reclamação (201 Created)",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n    \"titulo\": \"Cobrança indevida de serviço não contratado\",\n    \"descricao\": \"Recebi em minha fatura de março uma cobrança de R$ 50,00 referente a um serviço de 'assistência premium' que jamais solicitei. Peço o estorno imediato.\",\n    \"status\": \"RECEBIDA\",\n    \"consumidorId\": \"CPF_12345678900\",\n    \"dataCriacao\": \"2025-11-04T19:09:06\"\n}"
+      },
+      "authentication": {
+        "type": "Basic",
+        "username": "admin",
+        "password": "passwordadmin"
+      },
+      "metaSortKey": -1730740199000,
+      "modified": 1730740199000,
+      "created": 1730740199000
+    },
+    {
+      "_id": "req_get_id",
+      "_type": "request",
+      "parentId": "fld_reclamacoes",
+      "url": "http://localhost:8080/api/reclamacoes/1",
+      "name": "2. GET | Consultar por ID (LIVRE)",
+      "method": "GET",
+      "body": {},
+      "authentication": {},
+      "metaSortKey": -1730740199001,
+      "modified": 1730740199000,
+      "created": 1730740199000
+    },
+    {
+      "_id": "req_get_list",
+      "_type": "request",
+      "parentId": "fld_reclamacoes",
+      "url": "http://localhost:8080/api/reclamacoes?consumidorId=CPF_12345678900",
+      "name": "3. GET | Listar/Filtrar por Consumidor (LIVRE)",
+      "method": "GET",
+      "body": {},
+      "authentication": {},
+      "metaSortKey": -1730740199002,
+      "modified": 1730740199000,
+      "created": 1730740199000
+    },
+    {
+      "_id": "req_put_status",
+      "_type": "request",
+      "parentId": "fld_reclamacoes",
+      "url": "http://localhost:8080/api/reclamacoes/1/status",
+      "name": "4. PUT | Atualizar Status (PROTEGIDO)",
+      "method": "PUT",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n    \"status\": \"RESOLVIDA\"\n}"
+      },
+      "authentication": {
+        "type": "Basic",
+        "username": "admin",
+        "password": "passwordadmin"
+      },
+      "metaSortKey": -1730740199003,
+      "modified": 1730740199000,
+      "created": 1730740199000
+    },
+    {
+      "_id": "req_delete_reclamacao",
+      "_type": "request",
+      "parentId": "fld_reclamacoes",
+      "url": "http://localhost:8080/api/reclamacoes/1",
+      "name": "5. DELETE | Deletar Reclamação (Extra/PROTEGIDO)",
+      "method": "DELETE",
+      "body": {},
+      "authentication": {
+        "type": "Basic",
+        "username": "admin",
+        "password": "passwordadmin"
+      },
+      "metaSortKey": -1730740199004,
+      "modified": 1730740199000,
+      "created": 1730740199000
+    }
+  ]
+}
