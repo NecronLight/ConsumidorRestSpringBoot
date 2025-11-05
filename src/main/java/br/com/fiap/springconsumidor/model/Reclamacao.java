@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "RECLAMACAO")
-@Data // Gera Getters, Setters, toString, equals e hashCode (Lombok)
+@Data // Para gerar os Getters, Setters, toString, equals e hashCode (Lombok)
 @NoArgsConstructor
 @AllArgsConstructor
 public class Reclamacao {
@@ -25,7 +25,6 @@ public class Reclamacao {
     @Column(name = "DESCRICAO", nullable = false)
     private String descricao;
 
-    // Enum para o status da reclamação
     @Enumerated(EnumType.STRING)
     @Column(name = "STATUS", nullable = false)
     private StatusReclamacao status;

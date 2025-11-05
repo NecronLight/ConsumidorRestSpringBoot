@@ -6,7 +6,7 @@ import jakarta.validation.constraints.Size;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
-@Data // Gera Getters, Setters, toString, equals e hashCode (Lombok)
+@Data // Parar gerar Getters, Setters, toString, equals e hashCode (Lombok)
 public class ReclamacaoRequest {
 
     @NotBlank(message = "O título da reclamação é obrigatório.")
@@ -21,5 +21,5 @@ public class ReclamacaoRequest {
     private String consumidorId;
 
     @NotNull(message = "O status da reclamação é obrigatório na atualização.")
-    private Reclamacao.StatusReclamacao status; // Usado apenas no PUT
+    private Reclamacao.StatusReclamacao status;
 }

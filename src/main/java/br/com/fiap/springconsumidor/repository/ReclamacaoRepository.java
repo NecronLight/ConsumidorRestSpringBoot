@@ -10,7 +10,7 @@ import java.util.List;
 public interface ReclamacaoRepository extends JpaRepository<Reclamacao, Long> {
 
     /**
-     * Endpoint GET /api/reclamacoes (Filtro opcional)
+     * Endpoint GET /api/reclamacoes
      * Método customizado para buscar reclamações por ID do consumidor.
      */
     List<Reclamacao> findByConsumidorId(String consumidorId);

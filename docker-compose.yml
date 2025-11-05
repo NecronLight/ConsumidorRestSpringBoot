@@ -3,6 +3,7 @@ services:
   oracle-db:
     image: gvenzl/oracle-xe
     container_name: oracle-defesa-consumidor
+    #Aqui tive alguns problemas com o port - As vezes só funcionava alterando de 1521 para 1522
     ports:
       - "1521:1521"
     environment:
@@ -11,9 +12,7 @@ services:
       - APP_USER_PASSWORD=password
       - ORACLE_SID=XEPDB1
     volumes:
-      # Volume para persistir os dados (opcional, mas recomendado)
       - oracle_data:/opt/oracle/oradata
-    # Garante que o banco de dados esteja pronto antes do Flyway
     healthcheck:
       test: ["CMD", "sqlplus", "system/password@//localhost:1521/XEPDB1", "select 1 from dual;"]
       interval: 10s

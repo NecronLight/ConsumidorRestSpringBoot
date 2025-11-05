@@ -85,8 +85,7 @@ public class ReclamacaoController {
         return ResponseEntity.ok(atualizada);
     }
 
-    // Implementação adicional: DELETE /api/reclamacoes/{id}
-    // Para cumprir o mínimo de 4 funcionalidades, mas também para mostrar o DELETE.
+    //5. DELETE /api/reclamacoes/{id}
     // (Endpoint Protegido por Spring Security)
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deletarReclamacao(@PathVariable Long id) {

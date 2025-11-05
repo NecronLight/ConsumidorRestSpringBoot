@@ -12,21 +12,18 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder; // <-- NOVO IMPORT
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-// ...
 
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
 
-    // Adicione um Bean para o PasswordEncoder (BCrypt)
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
-    // Configuração do filtro de segurança HTTP
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
@@ -44,7 +41,6 @@ public class SecurityConfig {
                         // Qualquer outra requisição exige autenticação
                         .anyRequest().authenticated()
                 )
-                // Configura o uso de autenticação HTTP Basic
                 .httpBasic(Customizer.withDefaults());
 
         return http.build();
@@ -53,8 +49,6 @@ public class SecurityConfig {
     // Configuração de usuários em memória (injeta o PasswordEncoder)
     @Bean
     public UserDetailsService userDetailsService(PasswordEncoder passwordEncoder) {
-
-        // A SENHA AGORA É ENCODIFICADA USANDO BCrypt
 
         // Usuário Administrador (com permissão para POST, PUT, DELETE)
         UserDetails admin = User.builder()

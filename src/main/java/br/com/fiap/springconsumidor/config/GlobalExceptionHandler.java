@@ -29,7 +29,7 @@ public class GlobalExceptionHandler {
     }
 
     /**
-     * Tratamento para Recurso Não Encontrado (Customizado)
+     * Tratamento para Recurso Não Encontrado
      * Retorna HTTP 404 Not Found
      */
     @ExceptionHandler(ResourceNotFoundException.class)
